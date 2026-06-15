@@ -1,0 +1,106 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-06-15T15:43:09.008Z",
+    "end": "2026-06-15T15:43:10.615Z",
+    "duration": 1607,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "9052cb12-bdc1-45a5-8dcf-a3b0cc2511fd",
+      "title": "",
+      "fullFile": "cypress\\e2e\\proyecto_final.cy.js",
+      "file": "cypress\\e2e\\proyecto_final.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "472f93a1-dea4-44b8-80c2-282b610fdc22",
+          "title": "ACTIVIDAD FINAL - Flujo completo",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Debe completar el flujo completo",
+              "fullTitle": "ACTIVIDAD FINAL - Flujo completo Debe completar el flujo completo",
+              "timedOut": null,
+              "duration": 1505,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// 1. ABRIR PÁGINA\ncy.visit('https://example.cypress.io');\ncy.contains('Kitchen Sink').should('be.visible');\ncy.log('✅ 1. Página abierta');\n// 2. INICIAR SESIÓN (simulado)\ncy.window().then(win => {\n  win.localStorage.setItem('sesionActiva', 'true');\n  win.localStorage.setItem('usuario', 'EmpleadoAlcaldia');\n  win.localStorage.setItem('rol', 'empleado');\n  win.localStorage.setItem('pqrs_registrado', 'PQRS-2026-001');\n});\ncy.log('✅ 2. Sesión iniciada');\n// 3. VERIFICAR SESIÓN\ncy.window().then(win => {\n  expect(win.localStorage.getItem('sesionActiva')).to.equal('true');\n  expect(win.localStorage.getItem('usuario')).to.equal('EmpleadoAlcaldia');\n});\ncy.log('✅ 3. Usuario verificado en sesión');\n// 4. REGISTRO (simulado - almacenar en localStorage)\ncy.window().then(win => {\n  const nuevoPQRS = {\n    id: 'PQRS-2026-001',\n    tipo: 'Petición',\n    asunto: 'Reparación calle principal',\n    fecha: new Date().toISOString(),\n    estado: 'Registrado'\n  };\n  win.localStorage.setItem('ultimoPQRS', JSON.stringify(nuevoPQRS));\n});\ncy.log('✅ 4. Registro creado exitosamente');\n// 5. CONSULTAR ELEMENTO\ncy.window().then(win => {\n  const pqrs = JSON.parse(win.localStorage.getItem('ultimoPQRS'));\n  expect(pqrs.id).to.equal('PQRS-2026-001');\n  expect(pqrs.asunto).to.equal('Reparación calle principal');\n});\ncy.log('✅ 5. Consulta exitosa: PQRS-2026-001 encontrado');\n// 6. CERRAR SESIÓN\ncy.window().then(win => {\n  win.localStorage.removeItem('sesionActiva');\n  win.localStorage.removeItem('usuario');\n  win.localStorage.removeItem('rol');\n});\ncy.window().then(win => {\n  expect(win.localStorage.getItem('sesionActiva')).to.be.null;\n});\ncy.log('✅ 6. Sesión cerrada correctamente');\ncy.log('=== FLUJO COMPLETADO EXITOSAMENTE ===');",
+              "err": {},
+              "uuid": "517d90b2-7362-4828-a2c8-3d3a114500f1",
+              "parentUUID": "472f93a1-dea4-44b8-80c2-282b610fdc22",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "517d90b2-7362-4828-a2c8-3d3a114500f1"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1505,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "timestamp": "mmddyyyy_HHMMss"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

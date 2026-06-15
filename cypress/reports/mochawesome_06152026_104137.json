@@ -1,0 +1,110 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-06-15T15:41:25.079Z",
+    "end": "2026-06-15T15:41:37.465Z",
+    "duration": 12386,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "096bf660-b99b-40a7-979b-acb4368f3d46",
+      "title": "",
+      "fullFile": "cypress\\e2e\\proyecto_final.cy.js",
+      "file": "cypress\\e2e\\proyecto_final.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "259b6197-53e7-4c1f-b280-b6d429a81362",
+          "title": "ACTIVIDAD FINAL - Flujo completo",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Login → Registro → Consulta → Logout",
+              "fullTitle": "ACTIVIDAD FINAL - Flujo completo Login → Registro → Consulta → Logout",
+              "timedOut": null,
+              "duration": 12327,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// 1. ABRIR PÁGINA DE INICIO\ncy.visit('https://example.cypress.io');\ncy.contains('Kitchen Sink').should('be.visible');\n// 2. INICIAR SESIÓN\ncy.window().then(win => {\n  win.localStorage.setItem('sesionActiva', 'true');\n  win.localStorage.setItem('usuario', 'EmpleadoAlcaldia');\n  win.localStorage.setItem('rol', 'empleado');\n});\n// 3. VERIFICAR SESIÓN ACTIVA\ncy.window().then(win => {\n  expect(win.localStorage.getItem('sesionActiva')).to.equal('true');\n  expect(win.localStorage.getItem('usuario')).to.equal('EmpleadoAlcaldia');\n});\ncy.log('✅ Usuario conectado correctamente');\n// 4. REALIZAR REGISTRO\ncy.visit('https://example.cypress.io/commands/actions');\n// Esperar y llenar formulario\ncy.get('.action-form').scrollIntoView();\ncy.get('.action-form').should('be.visible');\ncy.get('.action-form').within(() => {\n  cy.get('input').first().type('PQRS-2026-001');\n  cy.get('input').eq(1).type('empleado@alcaldia.gov.co');\n  cy.get('textarea').type('Solicito reparación de la calle principal del barrio Centro.');\n  cy.get('button[type=\"submit\"]').click();\n});\n// Verificar registro exitoso\ncy.contains('Your form has been submitted!', {\n  timeout: 10000\n}).should('be.visible');\ncy.log('✅ PQRS registrado: PQRS-2026-001');\n// 5. CONSULTAR ELEMENTO REGISTRADO\ncy.contains('PQRS-2026-001').should('be.visible');\ncy.log('✅ Consulta exitosa: Elemento encontrado');\n// 6. CERRAR SESIÓN\ncy.window().then(win => {\n  win.localStorage.removeItem('sesionActiva');\n  win.localStorage.removeItem('usuario');\n  win.localStorage.removeItem('rol');\n});\ncy.window().then(win => {\n  expect(win.localStorage.getItem('sesionActiva')).to.be.null;\n});\ncy.log('✅ Sesión cerrada correctamente');\ncy.visit('https://example.cypress.io');\ncy.log('=== FLUJO COMPLETADO EXITOSAMENTE ===');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 10000ms: Expected to find element: `1`, but never found it. Queried from:\n\n              > cy.get(input)",
+                "estack": "AssertionError: Timed out retrying after 10000ms: Expected to find element: `1`, but never found it. Queried from:\n\n              > cy.get(input)\n    at Context.eval (webpack://cypress-actividades-sena/./cypress/e2e/proyecto_final.cy.js:35:22)\n    at withinFn (https://example.cypress.io/__cypress/runner/cypress_runner.js:136255:8)\n    at <unknown> (https://example.cypress.io/__cypress/runner/cypress_runner.js:136336:16)\n    at __WEBPACK_DEFAULT_EXPORT__ (https://example.cypress.io/__cypress/runner/cypress_runner.js:134183:10)\n    at Context.within (https://example.cypress.io/__cypress/runner/cypress_runner.js:136322:67)\n    at wrapped (https://example.cypress.io/__cypress/runner/cypress_runner.js:146625:19)",
+                "diff": null
+              },
+              "uuid": "691b352f-de48-4ffc-b7fc-f047d5cc8001",
+              "parentUUID": "259b6197-53e7-4c1f-b280-b6d429a81362",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "691b352f-de48-4ffc-b7fc-f047d5cc8001"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 12327,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "timestamp": "mmddyyyy_HHMMss"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

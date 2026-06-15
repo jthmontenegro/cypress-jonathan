@@ -1,0 +1,187 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 5,
+    "passes": 4,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-06-15T15:35:01.591Z",
+    "end": "2026-06-15T15:35:12.115Z",
+    "duration": 10524,
+    "testsRegistered": 5,
+    "passPercent": 80,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "3994ff67-6b3f-4bfc-902f-b5ad38b1cc65",
+      "title": "",
+      "fullFile": "cypress\\e2e\\ejercicios_cypress_example.cy.js",
+      "file": "cypress\\e2e\\ejercicios_cypress_example.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "ceda58ea-38c5-4d37-a799-24a2ab1545fc",
+          "title": "Ejercicios Cypress - Kitchen Sink",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Ej1 - Visitar página, verificar \"Kitchen Sink\"",
+              "fullTitle": "Ejercicios Cypress - Kitchen Sink Ej1 - Visitar página, verificar \"Kitchen Sink\"",
+              "timedOut": null,
+              "duration": 2080,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.cypress.io');\ncy.contains('Kitchen Sink').should('be.visible');",
+              "err": {},
+              "uuid": "54ccb70a-c359-418b-9c3a-4e88a30617d1",
+              "parentUUID": "ceda58ea-38c5-4d37-a799-24a2ab1545fc",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Ej2 - Ir a la página de acciones y escribir nombre",
+              "fullTitle": "Ejercicios Cypress - Kitchen Sink Ej2 - Ir a la página de acciones y escribir nombre",
+              "timedOut": null,
+              "duration": 692,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.cypress.io/commands/actions');\nconst miNombre = 'Jonathan';\ncy.get('.action-email').type(miNombre);\ncy.get('.action-email').should('have.value', miNombre);",
+              "err": {},
+              "uuid": "a41116c1-ec5a-45c0-8557-559399f5163b",
+              "parentUUID": "ceda58ea-38c5-4d37-a799-24a2ab1545fc",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Ej3 - Seleccionar todos los checkboxes y verificar",
+              "fullTitle": "Ejercicios Cypress - Kitchen Sink Ej3 - Seleccionar todos los checkboxes y verificar",
+              "timedOut": null,
+              "duration": 1204,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.cypress.io/commands/actions');\ncy.get('input[type=\"checkbox\"]').check({\n  force: true\n});\ncy.get('input[type=\"checkbox\"]:checked').should('have.length.at.least', 1);",
+              "err": {},
+              "uuid": "e4a79687-a4ba-4f6c-8cda-974989c9d39d",
+              "parentUUID": "ceda58ea-38c5-4d37-a799-24a2ab1545fc",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Ej4 - Llenar formulario, enviar y validar éxito",
+              "fullTitle": "Ejercicios Cypress - Kitchen Sink Ej4 - Llenar formulario, enviar y validar éxito",
+              "timedOut": null,
+              "duration": 4708,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.cypress.io/commands/actions');\n// Usar índices para los inputs (0=nombre, 1=email)\ncy.get('.action-form input').eq(0).type('Ana Pérez');\ncy.get('.action-form input').eq(1).type('ana@test.com');\ncy.get('.action-form textarea').type('Comentario de prueba');\ncy.get('.action-form button').click();\ncy.contains('Your form has been submitted!').should('be.visible');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `1`, but never found it. Queried from:\n\n              > cy.get(.action-form input)",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `1`, but never found it. Queried from:\n\n              > cy.get(.action-form input)\n    at Context.eval (webpack://cypress-actividades-sena/./cypress/e2e/ejercicios_cypress_example.cy.js:28:33)",
+                "diff": null
+              },
+              "uuid": "ceffe10e-67ca-454b-903e-06213148c937",
+              "parentUUID": "ceda58ea-38c5-4d37-a799-24a2ab1545fc",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Ej5 - Login simulado, navegación, cerrar sesión",
+              "fullTitle": "Ejercicios Cypress - Kitchen Sink Ej5 - Login simulado, navegación, cerrar sesión",
+              "timedOut": null,
+              "duration": 1606,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.cypress.io');\ncy.window().then(win => {\n  win.localStorage.setItem('authToken', 'fake-token');\n});\ncy.visit('https://example.cypress.io/commands/actions');\ncy.url().should('include', '/commands/actions');\ncy.window().then(win => {\n  win.localStorage.removeItem('authToken');\n});\ncy.visit('https://example.cypress.io');\ncy.window().then(win => {\n  expect(win.localStorage.getItem('authToken')).to.be.null;\n});",
+              "err": {},
+              "uuid": "6c4ee432-54c1-4df9-9aad-280161693cd4",
+              "parentUUID": "ceda58ea-38c5-4d37-a799-24a2ab1545fc",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "54ccb70a-c359-418b-9c3a-4e88a30617d1",
+            "a41116c1-ec5a-45c0-8557-559399f5163b",
+            "e4a79687-a4ba-4f6c-8cda-974989c9d39d",
+            "6c4ee432-54c1-4df9-9aad-280161693cd4"
+          ],
+          "failures": [
+            "ceffe10e-67ca-454b-903e-06213148c937"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 10290,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "timestamp": "mmddyyyy_HHMMss"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

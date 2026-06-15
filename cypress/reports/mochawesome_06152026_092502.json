@@ -1,0 +1,110 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-06-15T14:24:57.063Z",
+    "end": "2026-06-15T14:25:02.489Z",
+    "duration": 5426,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "eb3b2e00-f9d3-4a2b-94a3-229adc3e9430",
+      "title": "",
+      "fullFile": "cypress\\e2e\\proyecto_final.cy.js",
+      "file": "cypress\\e2e\\proyecto_final.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "bef67c5c-8fd4-463a-8de3-ff9c31a280a0",
+          "title": "ACTIVIDAD FINAL - Flujo completo en aplicación web",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Debe completar: Login → Registro → Consulta → Logout",
+              "fullTitle": "ACTIVIDAD FINAL - Flujo completo en aplicación web Debe completar: Login → Registro → Consulta → Logout",
+              "timedOut": null,
+              "duration": 5366,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// 1. ABRIR LA PÁGINA DE INICIO\ncy.visit('https://example.cypress.io');\ncy.title().should('exist');\n// 2. INICIAR SESIÓN (simulado con localStorage)\ncy.window().then(win => {\n  win.localStorage.setItem('sesionActiva', 'true');\n  win.localStorage.setItem('usuario', 'EmpleadoAlcaldia');\n  win.localStorage.setItem('rol', 'empleado');\n});\n// 3. VERIFICAR QUE EL USUARIO ESTÁ EN SESIÓN\ncy.window().then(win => {\n  expect(win.localStorage.getItem('sesionActiva')).to.equal('true');\n  expect(win.localStorage.getItem('usuario')).to.equal('EmpleadoAlcaldia');\n});\ncy.log(' VERIFICACIÓN: Usuario en sesión - EmpleadoAlcaldia');\n// 4. REALIZAR UN REGISTRO MEDIANTE UN FORMULARIO\ncy.contains('Form').click();\ncy.get('[data-cy=\"name-input\"]').type('PQRS-001');\ncy.get('[data-cy=\"support-email\"]').type('empleado@alcaldia.gov.co');\ncy.get('[data-cy=\"comment-textarea\"]').type('Solicito reparación de la calle 123');\ncy.get('[data-cy=\"email-submit\"]').click();\ncy.contains('Your form has been submitted!').should('be.visible');\ncy.log(' REGISTRO: PQRS-001 creado exitosamente');\n// 5. CONSULTAR UN ELEMENTO REGISTRADO EN EL PROYECTO\ncy.contains('PQRS-001').should('be.visible');\ncy.log(' CONSULTA: PQRS-001 encontrado en el sistema');\n// 6. CERRAR LA SESIÓN\ncy.window().then(win => {\n  win.localStorage.removeItem('sesionActiva');\n  win.localStorage.removeItem('usuario');\n  win.localStorage.removeItem('rol');\n});\ncy.window().then(win => {\n  expect(win.localStorage.getItem('sesionActiva')).to.be.null;\n});\ncy.log(' CIERRE DE SESIÓN: Usuario desconectado');\n// Volver a la página principal\ncy.visit('https://example.cypress.io');\ncy.log('=== FLUJO COMPLETADO EXITOSAMENTE ===');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Form' but never did.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Form' but never did.\n    at Context.eval (webpack://cypress-actividades-sena/./cypress/e2e/proyecto_final.cy.js:26:7)",
+                "diff": null
+              },
+              "uuid": "97e24410-c865-4a24-b40e-1371e2b76929",
+              "parentUUID": "bef67c5c-8fd4-463a-8de3-ff9c31a280a0",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "97e24410-c865-4a24-b40e-1371e2b76929"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 5366,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "timestamp": "mmddyyyy_HHMMss"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

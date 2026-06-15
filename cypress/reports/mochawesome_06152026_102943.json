@@ -1,0 +1,187 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 5,
+    "passes": 4,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-06-15T15:29:37.489Z",
+    "end": "2026-06-15T15:29:43.545Z",
+    "duration": 6056,
+    "testsRegistered": 5,
+    "passPercent": 80,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "d8978e76-e4df-4983-be47-81e10fb05dbe",
+      "title": "",
+      "fullFile": "cypress\\e2e\\ejercicios_cypress_example.cy.js",
+      "file": "cypress\\e2e\\ejercicios_cypress_example.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "af6e7411-9ebe-461c-a27a-aaa02aa4daaa",
+          "title": "Ejercicios Cypress - Kitchen Sink",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Ej1 - Visitar página, verificar \"Kitchen Sink\"",
+              "fullTitle": "Ejercicios Cypress - Kitchen Sink Ej1 - Visitar página, verificar \"Kitchen Sink\"",
+              "timedOut": null,
+              "duration": 3057,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.cypress.io');\ncy.contains('Kitchen Sink').should('be.visible');",
+              "err": {},
+              "uuid": "d23d411a-f76b-46ce-a4d9-1c07437dd32e",
+              "parentUUID": "af6e7411-9ebe-461c-a27a-aaa02aa4daaa",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Ej2 - Ir a la página de acciones y escribir nombre",
+              "fullTitle": "Ejercicios Cypress - Kitchen Sink Ej2 - Ir a la página de acciones y escribir nombre",
+              "timedOut": null,
+              "duration": 703,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.cypress.io/commands/actions');\nconst miNombre = 'Jonathan';\ncy.get('.action-email').type(miNombre);\ncy.get('.action-email').should('have.value', miNombre);",
+              "err": {},
+              "uuid": "cd90e367-4c34-4389-82a5-adc109da9ed3",
+              "parentUUID": "af6e7411-9ebe-461c-a27a-aaa02aa4daaa",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Ej3 - Seleccionar todos los checkboxes y verificar",
+              "fullTitle": "Ejercicios Cypress - Kitchen Sink Ej3 - Seleccionar todos los checkboxes y verificar",
+              "timedOut": null,
+              "duration": 753,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.cypress.io/commands/actions');\ncy.get('input[type=\"checkbox\"]').check({\n  force: true\n});\ncy.get('input[type=\"checkbox\"]:checked').should('have.length.at.least', 1);",
+              "err": {},
+              "uuid": "92fe35fc-d125-45d5-8d56-a221cdac4859",
+              "parentUUID": "af6e7411-9ebe-461c-a27a-aaa02aa4daaa",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Ej4 - Llenar formulario, enviar y validar éxito",
+              "fullTitle": "Ejercicios Cypress - Kitchen Sink Ej4 - Llenar formulario, enviar y validar éxito",
+              "timedOut": null,
+              "duration": 549,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.cypress.io/commands/actions');\n// Buscar el formulario y llenarlo\ncy.get('form').within(() => {\n  cy.get('input[type=\"text\"]').first().type('Ana Pérez');\n  cy.get('input[type=\"email\"]').type('ana@test.com');\n  cy.get('textarea').type('Comentario de prueba');\n  cy.get('button').click();\n});\ncy.contains('Your form has been submitted!').should('be.visible');",
+              "err": {
+                "message": "CypressError: `cy.within()` can only be called on a single element. Your subject contained 9 elements. Narrow down your subject to a single element (using `.first()`, for example) before calling `.within()`.\n\nTo run `.within()` over multiple subjects, use `.each()`.\n\n  `cy.get('div').each($div => {`\n  `  cy.wrap($div).within(() => { ... })`\n  `})`\n\nhttps://on.cypress.io/within",
+                "estack": "CypressError: `cy.within()` can only be called on a single element. Your subject contained 9 elements. Narrow down your subject to a single element (using `.first()`, for example) before calling `.within()`.\n\nTo run `.within()` over multiple subjects, use `.each()`.\n\n  `cy.get('div').each($div => {`\n  `  cy.wrap($div).within(() => { ... })`\n  `})`\n\nhttps://on.cypress.io/within\n    at <unknown> (https://example.cypress.io/__cypress/runner/cypress_runner.js:136329:72)\n    at __WEBPACK_DEFAULT_EXPORT__ (https://example.cypress.io/__cypress/runner/cypress_runner.js:134183:10)\n    at Context.within (https://example.cypress.io/__cypress/runner/cypress_runner.js:136322:67)\n    at wrapped (https://example.cypress.io/__cypress/runner/cypress_runner.js:146625:19)\nFrom Your Spec Code:\n    at Context.eval (webpack://cypress-actividades-sena/./cypress/e2e/ejercicios_cypress_example.cy.js:27:19)",
+                "diff": null
+              },
+              "uuid": "442b6aaf-187e-4a11-8ddb-d9f39542f9a4",
+              "parentUUID": "af6e7411-9ebe-461c-a27a-aaa02aa4daaa",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Ej5 - Login simulado, navegación, cerrar sesión",
+              "fullTitle": "Ejercicios Cypress - Kitchen Sink Ej5 - Login simulado, navegación, cerrar sesión",
+              "timedOut": null,
+              "duration": 743,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.cypress.io');\ncy.window().then(win => {\n  win.localStorage.setItem('authToken', 'fake-token');\n});\ncy.visit('https://example.cypress.io/commands/actions');\ncy.url().should('include', '/commands/actions');\ncy.window().then(win => {\n  win.localStorage.removeItem('authToken');\n});\ncy.visit('https://example.cypress.io');\ncy.window().then(win => {\n  expect(win.localStorage.getItem('authToken')).to.be.null;\n});",
+              "err": {},
+              "uuid": "00c59e0e-ab10-42d4-a8f6-b24beb1f403e",
+              "parentUUID": "af6e7411-9ebe-461c-a27a-aaa02aa4daaa",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "d23d411a-f76b-46ce-a4d9-1c07437dd32e",
+            "cd90e367-4c34-4389-82a5-adc109da9ed3",
+            "92fe35fc-d125-45d5-8d56-a221cdac4859",
+            "00c59e0e-ab10-42d4-a8f6-b24beb1f403e"
+          ],
+          "failures": [
+            "442b6aaf-187e-4a11-8ddb-d9f39542f9a4"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 5805,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "timestamp": "mmddyyyy_HHMMss"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

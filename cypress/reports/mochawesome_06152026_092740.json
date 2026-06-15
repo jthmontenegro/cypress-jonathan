@@ -1,0 +1,199 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 5,
+    "passes": 1,
+    "pending": 0,
+    "failures": 4,
+    "start": "2026-06-15T14:27:19.180Z",
+    "end": "2026-06-15T14:27:40.060Z",
+    "duration": 20880,
+    "testsRegistered": 5,
+    "passPercent": 20,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "96263a6e-d312-41c3-85b4-88451918149e",
+      "title": "",
+      "fullFile": "cypress\\e2e\\ejercicios_cypress_example.cy.js",
+      "file": "cypress\\e2e\\ejercicios_cypress_example.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "5941fbad-75d1-472d-a02b-209cb5853631",
+          "title": "Ejercicios Cypress - Kitchen Sink",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Ej1 - Visitar página, verificar \"Kitchen Sink\" y botón Type",
+              "fullTitle": "Ejercicios Cypress - Kitchen Sink Ej1 - Visitar página, verificar \"Kitchen Sink\" y botón Type",
+              "timedOut": null,
+              "duration": 6445,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/');\ncy.contains('Kitchen Sink').should('be.visible');\n// El botón \"Type\" ahora está en el menú de navegación\ncy.contains('.navbar-nav a', 'Type').should('exist');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Type' within the selector: '.navbar-nav a' but never did.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Type' within the selector: '.navbar-nav a' but never did.\n    at Context.eval (webpack://cypress-actividades-sena/./cypress/e2e/ejercicios_cypress_example.cy.js:13:41)",
+                "diff": null
+              },
+              "uuid": "e69a0422-2ab2-46a2-8fd2-e85d3fa4efa6",
+              "parentUUID": "5941fbad-75d1-472d-a02b-209cb5853631",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Ej2 - Ingresar a Type, escribir nombre y verificar",
+              "fullTitle": "Ejercicios Cypress - Kitchen Sink Ej2 - Ingresar a Type, escribir nombre y verificar",
+              "timedOut": null,
+              "duration": 4409,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/');\ncy.contains('.navbar-nav a', 'Type').click();\ncy.url().should('include', '/commands/actions');\nconst miNombre = 'Jonathan'; // Cambia por tu nombre\ncy.get('.action-email').type(miNombre).should('have.value', miNombre);",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Type' within the selector: '.navbar-nav a' but never did.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Type' within the selector: '.navbar-nav a' but never did.\n    at Context.eval (webpack://cypress-actividades-sena/./cypress/e2e/ejercicios_cypress_example.cy.js:21:7)",
+                "diff": null
+              },
+              "uuid": "dfa7ae54-8c69-4538-9775-065f919cdf49",
+              "parentUUID": "5941fbad-75d1-472d-a02b-209cb5853631",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Ej3 - Ir a Checkboxes, seleccionar todos y verificar",
+              "fullTitle": "Ejercicios Cypress - Kitchen Sink Ej3 - Ir a Checkboxes, seleccionar todos y verificar",
+              "timedOut": null,
+              "duration": 1038,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/commands/actions');\n// Seleccionar SOLO los checkboxes NO deshabilitados\ncy.get('input[type=\"checkbox\"]:not([disabled])').check();\ncy.get('input[type=\"checkbox\"]:not([disabled])').each($chk => {\n  cy.wrap($chk).should('be.checked');\n});",
+              "err": {},
+              "uuid": "231be417-fe20-4220-b87e-cfbb79daf6f9",
+              "parentUUID": "5941fbad-75d1-472d-a02b-209cb5853631",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Ej4 - Llenar formulario, enviar y validar éxito",
+              "fullTitle": "Ejercicios Cypress - Kitchen Sink Ej4 - Llenar formulario, enviar y validar éxito",
+              "timedOut": null,
+              "duration": 4396,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/');\ncy.contains('.navbar-nav a', 'Form').click();\ncy.get('[data-cy=\"name-input\"]').type('Ana Pérez');\ncy.get('[data-cy=\"support-email\"]').type('ana@test.com');\ncy.get('[data-cy=\"comment-textarea\"]').type('Comentario de prueba');\ncy.get('[data-cy=\"email-submit\"]').click();\ncy.get('.action-form-success').should('be.visible').and('contain', 'Your form has been submitted!');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Form' within the selector: '.navbar-nav a' but never did.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Form' within the selector: '.navbar-nav a' but never did.\n    at Context.eval (webpack://cypress-actividades-sena/./cypress/e2e/ejercicios_cypress_example.cy.js:47:7)",
+                "diff": null
+              },
+              "uuid": "7adaef57-6dc0-4b2a-8ce6-e3016453d711",
+              "parentUUID": "5941fbad-75d1-472d-a02b-209cb5853631",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Ej5 - Login simulado, navegación, cerrar sesión",
+              "fullTitle": "Ejercicios Cypress - Kitchen Sink Ej5 - Login simulado, navegación, cerrar sesión",
+              "timedOut": null,
+              "duration": 4354,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/');\n// Login simulado con localStorage\ncy.window().then(win => {\n  win.localStorage.setItem('authToken', 'fake-token');\n  win.localStorage.setItem('username', 'testUser');\n});\n// Navegar a otra página\ncy.contains('.navbar-nav a', 'Type').click();\ncy.url().should('include', '/commands/actions');\n// Cerrar sesión (limpiar localStorage)\ncy.window().then(win => {\n  win.localStorage.removeItem('authToken');\n  win.localStorage.removeItem('username');\n});\n// Volver al inicio y validar\ncy.visit('/');\ncy.window().then(win => {\n  expect(win.localStorage.getItem('authToken')).to.be.null;\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Type' within the selector: '.navbar-nav a' but never did.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Type' within the selector: '.navbar-nav a' but never did.\n    at Context.eval (webpack://cypress-actividades-sena/./cypress/e2e/ejercicios_cypress_example.cy.js:71:7)",
+                "diff": null
+              },
+              "uuid": "b6669fba-f93f-4c16-8140-68ff22624626",
+              "parentUUID": "5941fbad-75d1-472d-a02b-209cb5853631",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "231be417-fe20-4220-b87e-cfbb79daf6f9"
+          ],
+          "failures": [
+            "e69a0422-2ab2-46a2-8fd2-e85d3fa4efa6",
+            "dfa7ae54-8c69-4538-9775-065f919cdf49",
+            "7adaef57-6dc0-4b2a-8ce6-e3016453d711",
+            "b6669fba-f93f-4c16-8140-68ff22624626"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 20642,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "timestamp": "mmddyyyy_HHMMss"
+      },
+      "version": "6.3.2"
+    }
+  }
+}
